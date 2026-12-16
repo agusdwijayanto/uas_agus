@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
+import 'barang_page.dart';
 import 'login_page.dart';
 import 'placeholder_page.dart';
 import 'scan_keluar_page.dart';
+import 'terima_barang_page.dart';
 
 // Kerangka dashboard: enam menu. Yang belum dikerjakan masih
 // menampilkan halaman kosong berisi nama menunya.
@@ -12,12 +14,8 @@ class DashboardPage extends StatelessWidget {
 
   static const _menu = <(String, IconData, Widget?)>[
     ('Dashboard', Icons.dashboard, null),
-    ('Barang', Icons.inventory_2, PlaceholderPage(judul: 'Barang')),
-    (
-      'Terima Barang',
-      Icons.move_to_inbox,
-      PlaceholderPage(judul: 'Terima Barang'),
-    ),
+    ('Barang', Icons.inventory_2, BarangPage()),
+    ('Terima Barang', Icons.move_to_inbox, TerimaBarangPage()),
     ('Scan Keluar', Icons.qr_code_scanner, ScanKeluarPage()),
     ('Riwayat', Icons.history, PlaceholderPage(judul: 'Riwayat')),
     ('Profil', Icons.person, PlaceholderPage(judul: 'Profil')),

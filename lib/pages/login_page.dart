@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
 import 'dashboard_page.dart';
+import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -93,6 +94,19 @@ class _LoginPageState extends State<LoginPage> {
                     child: CircularProgressIndicator(color: Colors.white),
                   )
                 : const Text('Login'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: _memproses
+                ? null
+                : () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const RegisterPage()),
+                  ),
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+            child: const Text('Daftar Akun Baru'),
           ),
         ],
       ),
