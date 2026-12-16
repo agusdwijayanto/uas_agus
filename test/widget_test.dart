@@ -1,19 +1,23 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:uas_agus/models/barang.dart';
-import 'package:uas_agus/pages/placeholder_page.dart';
 import 'package:uas_agus/viewmodels/barang_viewmodel.dart';
+import 'package:uas_agus/viewmodels/dashboard_viewmodel.dart';
+import 'package:uas_agus/viewmodels/riwayat_viewmodel.dart';
 import 'package:uas_agus/viewmodels/scan_viewmodel.dart';
 
 void main() {
-  test('ScanViewModel menyimpan hasil scan', () {
+  test('ScanViewModel menyimpan hasil scan dan mengabaikan kode kembar', () {
     final vm = ScanViewModel();
-    expect(vm.hasilScan, isNull);
+    expect(vm.kode, isNull);
     vm.terimaBarcode('KEMASAN-1');
-    expect(vm.hasilScan, 'KEMASAN-1');
+    expect(vm.kode, 'KEMASAN-1');
+    vm.terimaBarcode('KEMASAN-1');
+    expect(vm.kode, 'KEMASAN-1');
+    vm.terimaBarcode('KEMASAN-2');
+    expect(vm.kode, 'KEMASAN-2');
     vm.reset();
-    expect(vm.hasilScan, isNull);
+    expect(vm.kode, isNull);
   });
 
   test('Barang.fromMap membaca kolom skema', () {
@@ -44,11 +48,24 @@ void main() {
     expect(BarangViewModel.cari(semua, 'tidak ada'), isEmpty);
   });
 
-  testWidgets('PlaceholderPage menampilkan nama menu', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: PlaceholderPage(judul: 'Riwayat')),
+  test('stok menipis dihitung dari pcs versus stok minimum', () {
+    const kurang = Barang(id: '1', kode: 'A', nama: 'Angkur', stokMin: 10);
+    const pas = Barang(id: '2', kode: 'B', nama: 'Baut', stokMin: 10);
+    const tanpaKemasan = Barang(id: '3', kode: 'C', nama: 'Cat', stokMin: 1);
+
+    final menipis = DashboardViewModel.menipis(
+      [kurang, pas, tanpaKemasan],
+      {'1': 4, '2': 10},
     );
-    // Sekali di judul AppBar, sekali di badan halaman.
-    expect(find.text('Riwayat'), findsNWidgets(2));
+
+    // Barang tanpa kemasan tidak muncul di view, jadi pcs-nya nol.
+    expect(menipis.map((b) => b.kode), ['A', 'C']);
+  });
+
+  test('waktu riwayat ditulis dua digit', () {
+    expect(
+      RiwayatViewModel.formatWaktu(DateTime(2026, 12, 5, 9, 7)),
+      '05-12-2026 09:07',
+    );
   });
 }

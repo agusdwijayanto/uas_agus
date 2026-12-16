@@ -1,11 +1,50 @@
+import 'dart:async';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'pages/dashboard_page.dart';
 import 'pages/login_page.dart';
+import 'viewmodels/notifikasi_viewmodel.dart';
 
-class MyApp extends StatelessWidget {
+// Notifikasi FCM yang masuk saat aplikasi sedang dibuka ditampilkan lewat
+// SnackBar; SnackBar butuh ScaffoldMessenger tingkat aplikasi.
+final pesanGlobal = GlobalKey<ScaffoldMessengerState>();
+
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  StreamSubscription<RemoteMessage>? _langganan;
+
+  @override
+  void initState() {
+    super.initState();
+    _nyalakanNotifikasi();
+  }
+
+  Future<void> _nyalakanNotifikasi() async {
+    await NotifikasiViewModel.siapkan();
+    if (!NotifikasiViewModel.siap) return;
+    _langganan = FirebaseMessaging.onMessage.listen((pesan) {
+      final teks =
+          pesan.notification?.title ??
+          pesan.notification?.body ??
+          'Pesan baru masuk';
+      pesanGlobal.currentState?.showSnackBar(SnackBar(content: Text(teks)));
+    });
+  }
+
+  @override
+  void dispose() {
+    _langganan?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -13,6 +52,7 @@ class MyApp extends StatelessWidget {
     final sudahLogin = Supabase.instance.client.auth.currentSession != null;
     return MaterialApp(
       title: 'InOutGudang',
+      scaffoldMessengerKey: pesanGlobal,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,

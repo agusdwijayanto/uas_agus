@@ -5,8 +5,7 @@ import '../models/barang.dart';
 import '../models/rak.dart';
 import '../viewmodels/terima_viewmodel.dart';
 
-// Terima barang: kemasan ditulis lewat RPC terima_kemasan, sesudah itu
-// label QR ditampilkan. QR isinya hanya UUID kemasan.
+// QR label isinya hanya UUID kemasan, bukan isi barangnya.
 class TerimaBarangPage extends StatefulWidget {
   const TerimaBarangPage({super.key});
 
@@ -110,6 +109,7 @@ class _TerimaBarangPageState extends State<TerimaBarangPage> {
           orElse: () => rak.last,
         );
       });
+      _pesan('Rak ${kode.trim()} ditambah');
     } catch (e) {
       _pesan('Gagal tambah rak: $e');
     }
@@ -151,26 +151,35 @@ class _TerimaBarangPageState extends State<TerimaBarangPage> {
     int qty,
     String rak,
   ) async {
+    // Dialog biasa dengan lebar tetap: AlertDialog menanyakan ukuran isi
+    // lebih dulu, dan QR tidak bisa menjawabnya sehingga layarnya gelap.
     await showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Label kemasan'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            QrImageView(data: id, size: 200),
-            const SizedBox(height: 12),
-            Text('${barang.kode} — ${barang.nama}'),
-            Text('Qty $qty pcs'),
-            Text('Rak $rak'),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Tutup'),
+      builder: (context) => Dialog(
+        child: SizedBox(
+          width: 320,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                QrImageView(data: id, size: 220),
+                const SizedBox(height: 12),
+                Text(
+                  '${barang.kode} — ${barang.nama}',
+                  textAlign: TextAlign.center,
+                ),
+                Text('Qty $qty pcs'),
+                Text('Rak $rak'),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Tutup'),
+                ),
+              ],
+            ),
           ),
-        ],
+        ),
       ),
     );
   }

@@ -6,7 +6,6 @@ import 'package:image_picker/image_picker.dart';
 import '../models/barang.dart';
 import '../viewmodels/barang_viewmodel.dart';
 
-// Form tambah/ubah barang. Foto opsional, sumbernya kamera atau galeri.
 class BarangFormPage extends StatefulWidget {
   final Barang? barang;
 
@@ -102,7 +101,7 @@ class _BarangFormPageState extends State<BarangFormPage> {
           foto: _foto,
         );
       }
-      if (mounted) Navigator.pop(context, true);
+      if (mounted) Navigator.pop(context, _baru ? 'Barang disimpan' : 'Barang diubah');
     } catch (e) {
       if (mounted) {
         setState(() => _menyimpan = false);

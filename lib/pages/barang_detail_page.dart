@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/barang.dart';
 import '../viewmodels/barang_viewmodel.dart';
 
-// Detail barang: stok total dan stok per rak dari view Supabase.
 class BarangDetailPage extends StatefulWidget {
   final Barang barang;
 

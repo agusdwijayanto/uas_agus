@@ -5,7 +5,6 @@ import 'package:uuid/uuid.dart';
 
 import '../models/barang.dart';
 
-// ViewModel menu Barang: master barang, foto, dan stok dari view.
 class BarangViewModel {
   final _db = Supabase.instance.client;
 

@@ -1,6 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// ViewModel login. Halaman hanya mengurus tampilan, urusan auth ada di sini.
 class AuthViewModel {
   final _supabase = Supabase.instance.client;
 

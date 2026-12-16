@@ -3,8 +3,6 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../viewmodels/scan_viewmodel.dart';
 
-// Irisan 1: kamera scanner hidup, hasil scan baru ditampilkan sebagai
-// teks. Penyambungan ke database menyusul.
 class ScanKeluarPage extends StatefulWidget {
   const ScanKeluarPage({super.key});
 
@@ -15,6 +13,7 @@ class ScanKeluarPage extends StatefulWidget {
 class _ScanKeluarPageState extends State<ScanKeluarPage> {
   final _vm = ScanViewModel();
   final _kamera = MobileScannerController();
+  final _tujuan = TextEditingController();
 
   @override
   void initState() {
@@ -25,6 +24,7 @@ class _ScanKeluarPageState extends State<ScanKeluarPage> {
   @override
   void dispose() {
     _kamera.dispose();
+    _tujuan.dispose();
     _vm.dispose();
     super.dispose();
   }
@@ -36,6 +36,14 @@ class _ScanKeluarPageState extends State<ScanKeluarPage> {
     _vm.terimaBarcode(kode);
   }
 
+  Future<void> _keluar() async {
+    final galat = await _vm.keluarkan(_tujuan.text);
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(galat ?? _vm.pesan ?? 'Selesai')));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,10 +51,7 @@ class _ScanKeluarPageState extends State<ScanKeluarPage> {
       body: Column(
         children: [
           Expanded(
-            child: MobileScanner(
-              controller: _kamera,
-              onDetect: _terdeteksi,
-            ),
+            child: MobileScanner(controller: _kamera, onDetect: _terdeteksi),
           ),
           Container(
             width: double.infinity,
@@ -55,20 +60,60 @@ class _ScanKeluarPageState extends State<ScanKeluarPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Hasil scan:'),
+                const Text('Kemasan hasil scan:'),
                 const SizedBox(height: 4),
                 Text(
-                  _vm.hasilScan ?? '(belum ada)',
+                  _vm.kode ?? '(belum ada)',
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  onPressed: _vm.reset,
-                  child: const Text('Scan lagi'),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _tujuan,
+                  decoration: const InputDecoration(
+                    labelText: 'Tujuan (opsional)',
+                  ),
                 ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: _vm.memproses ? null : _keluar,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                        ),
+                        child: _vm.memproses
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Text('Keluar'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    OutlinedButton(
+                      onPressed: _vm.memproses ? null : _vm.reset,
+                      child: const Text('Scan lagi'),
+                    ),
+                  ],
+                ),
+                if (_vm.pesan != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    _vm.pesan!,
+                    style: TextStyle(
+                      color: _vm.selesai ? Colors.green.shade700 : Colors.red,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

@@ -47,6 +47,7 @@ class _RegisterPageState extends State<RegisterPage> {
       return;
     }
     // Sesi langsung ada: masuk dashboard tanpa login ulang.
+    _pesan('Akun dibuat, selamat datang');
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => const DashboardPage()),

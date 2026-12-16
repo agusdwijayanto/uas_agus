@@ -4,8 +4,6 @@ import 'package:uuid/uuid.dart';
 import '../models/barang.dart';
 import '../models/rak.dart';
 
-// ViewModel menu Terima Barang: master barang, master rak, dan RPC
-// terima_kemasan.
 class TerimaViewModel {
   final _db = Supabase.instance.client;
 

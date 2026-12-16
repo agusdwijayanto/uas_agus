@@ -5,7 +5,6 @@ import '../viewmodels/barang_viewmodel.dart';
 import 'barang_detail_page.dart';
 import 'barang_form_page.dart';
 
-// Daftar barang: cari, tambah, ubah, hapus, dan foto.
 class BarangPage extends StatefulWidget {
   const BarangPage({super.key});
 
@@ -60,11 +59,13 @@ class _BarangPageState extends State<BarangPage> {
   }
 
   Future<void> _bukaForm([Barang? barang]) async {
-    final berubah = await Navigator.push<bool>(
+    final pesan = await Navigator.push<String>(
       context,
       MaterialPageRoute(builder: (_) => BarangFormPage(barang: barang)),
     );
-    if (berubah == true) _muat();
+    if (pesan == null) return;
+    _pesan(pesan);
+    _muat();
   }
 
   Future<void> _hapus(Barang barang) async {
@@ -91,6 +92,7 @@ class _BarangPageState extends State<BarangPage> {
     if (ya != true) return;
     try {
       await _vm.hapus(barang.id);
+      _pesan('Barang ${barang.kode} dihapus');
       _muat();
     } catch (e) {
       _pesan('Gagal hapus: $e');
