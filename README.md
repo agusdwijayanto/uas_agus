@@ -28,6 +28,35 @@ scan dobel tidak mungkin mengubah stok dua kali.
 - **Notifikasi** — Firebase Cloud Messaging; pesan yang masuk saat aplikasi
   sedang dibuka langsung ditampilkan di layar.
 
+## Tampilan aplikasi
+
+Tangkapan layar dari HP (Poco), ukuran asli 1220x2712.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshot/dashboard.jpg" width="200"><br><sub>Dashboard</sub></td>
+    <td align="center"><img src="docs/screenshot/terima-barang.jpg" width="200"><br><sub>Terima barang</sub></td>
+    <td align="center"><img src="docs/screenshot/label-qr.jpg" width="200"><br><sub>Label QR kemasan</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshot/scan-keluar.jpg" width="200"><br><sub>Scan keluar</sub></td>
+    <td align="center"><img src="docs/screenshot/scan-keluar-berhasil.jpg" width="200"><br><sub>Scan keluar berhasil</sub></td>
+    <td align="center"><img src="docs/screenshot/scan-ganda-ditolak.jpg" width="200"><br><sub>Scan ganda ditolak</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshot/riwayat.jpg" width="200"><br><sub>Riwayat mutasi</sub></td>
+    <td align="center"><img src="docs/screenshot/profil-token-fcm.jpg" width="200"><br><sub>Profil dan token FCM</sub></td>
+    <td align="center"><img src="docs/screenshot/notifikasi-fcm.jpg" width="200"><br><sub>Notifikasi masuk</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshot/ikon-di-hp.jpg" width="200"><br><sub>Ikon di HP</sub></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
+Wireframe tiap halaman untuk laporan ada di `docs/mockup/`.
+
 ## Cara menjalankan
 
 1. Pasang Flutter (stable) dan Android SDK.
@@ -66,6 +95,8 @@ lib/
   models/      model tabel: barang, rak, kemasan, mutasi
   viewmodels/  logika per layar: auth, barang, terima, scan, riwayat, dashboard
   pages/       layar: login, daftar, dashboard, barang, terima, scan, riwayat, profil
-tool/          skrip pembuat mockup dan ikon aplikasi
-docs/mockup/   wireframe tiap halaman untuk laporan
+tool/               skrip pembuat mockup (docs/mockup/)
+docs/mockup/        wireframe tiap halaman untuk laporan
+docs/screenshot/    tangkapan layar aplikasi dari HP
+assets/icon.png     sumber ikon launcher (flutter_launcher_icons)
 ```
