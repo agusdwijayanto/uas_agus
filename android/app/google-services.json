@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "550034367348",
+    "project_id": "inoutgudang-3fe3b",
+    "storage_bucket": "inoutgudang-3fe3b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:550034367348:android:632461941f1ff1defc8221",
+        "android_client_info": {
+          "package_name": "com.example.uas_agus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWrgpDo3zXEvUm0QKIATJndrOZaTltm2A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
