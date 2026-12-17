@@ -70,7 +70,7 @@ class BarangViewModel {
   }
 
   // Barang yang sudah punya kemasan ditolak database (on delete restrict);
-  // pesan aslinya diteruskan supaya Tuanku tahu sebabnya.
+  // pesan aslinya diteruskan supaya pengguna tahu sebabnya.
   Future<void> hapus(String id) => _db.from('barang').delete().eq('id', id);
 
   // Foto disimpan di <user_id>/<uuid>.<ext> pada bucket publik foto-barang.
